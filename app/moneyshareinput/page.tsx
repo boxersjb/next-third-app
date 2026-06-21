@@ -7,7 +7,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 export default function Page() {
-  const route = useRouter();
+  const router = useRouter();
 
   //state for money sharing calculation
   const [money, setMoney] = useState("");
@@ -19,9 +19,8 @@ export default function Page() {
       return;
     }
 
-    let moneyShare = parseFloat(money) / parseFloat(people);
-
-    route.push(`/moneyshareoutput?moneyShare=${moneyShare}&people=${people}&money=${money}`);
+    const moneyShare = parseFloat(money) / parseFloat(people);
+    router.push(`/moneyshareoutput?moneyShare=${moneyShare.toFixed(2)}&people=${people}&money=${money}`);
   };
 
   return (
